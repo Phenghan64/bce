@@ -1,0 +1,11 @@
+{
+  "backbone_atoms": 48,
+  "rmsd_A": 0.14349917584060978,
+  "terminal_CN_A": 1.3308645599002655,
+  "pymol": "3.2.0a",
+  "fit": "Kabsch, corresponding N/CA/C/O, no rejection",
+  "sources": {
+    "design": "a1efd8f8266b3ed1899428d70822555a364110d2e55ab74086f730f1478f91d1",
+    "prediction": "3b639b7b772044bb976854ed4b9990160b89103c4e99dc4e4e373c3900d379f6"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "7l39-openfold-live",
+  "title": "T4 溶菌酶 L99A（真实预测）",
+  "organism": "Enterobacteria phage T4",
+  "structure": {
+    "url": "7l39-openfold-live.cif",
+    "format": "mmcif",
+    "sha256": "bc780b0d9f715bf361b88c3342d29cbd06171403f11aeaab1a2c65cfca08b585"
+  },
+  "validation": {
+    "url": "validation.json"
+  },
+  "confidence": {
+    "url": "confidence.json",
+    "protein_residue_count": 164,
+    "token_count": 171
+  },
+  "metrics": {
+    "avg_plddt": 97.948532,
+    "ptm": 0.982033,
+    "iptm": 0.933949,
+    "protein_residues_predicted": 164,
+    "model_runtime_seconds": 30.919517041998915,
+    "cli_seconds": 38.641,
+    "protein_ca_rmsd_angstrom": 0.34980357479310736
+  },
+  "provenance": {
+    "model": "OpenFold3",
+    "model_version": "openbind-2025-06-30-174k",
+    "seed": 42,
+    "templates": false,
+    "source": "pdb_7L39_seed_42_sample_1_model.cif"
+  }
+}

@@ -1,0 +1,26 @@
+/* Keep the same WebGL instance when switching between preview and full view. */
+.structure-canvas { width: 100%; aspect-ratio: 4 / 3; min-height: 0; }
+.structure-panel-tabs { display: flex; gap: 4px; padding: 12px 0; }
+.structure-panel-tabs button { flex: 1; border-radius: 8px; padding: 9px 8px; font-size: 12px; color: #94a3b8; }
+.structure-panel-tabs button[aria-selected="true"] { background: #164e6338; color: #a5f3fc; }
+.structure-confidence-plots { padding: 12px 0 20px; }
+@media (max-width: 1023px) {
+  [data-mobile-panel="pae"] .structure-plddt-panel,
+  [data-mobile-panel="plddt"] .structure-pae-panel,
+  [data-mobile-panel="details"] .structure-confidence-plots,
+  [data-mobile-panel="pae"] > .structure-details-panel,
+  [data-mobile-panel="plddt"] > .structure-details-panel { display: none; }
+  .structure-plddt-panel { margin-top: 0; border-top: 0; padding-top: 0; }
+  [data-structure-viewer] header .gap-4 { gap: 8px; }
+}
+@media (min-width: 1024px) {
+  .structure-panel-tabs { display: none; }
+}
+
+@media (max-width: 1023px) {
+  [data-active-panel="pae"] [data-structure-info],
+  [data-active-panel="plddt"] [data-structure-info] { display: none; }
+}
+@media (max-width: 480px) {
+  [data-viewer-mode="full"] .structure-heading { display: none; }
+}

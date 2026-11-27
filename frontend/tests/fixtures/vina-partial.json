@@ -1,0 +1,137 @@
+{
+  "events": [
+    {
+      "id": 708,
+      "created_at": "2026-10-30T12:13:14.005789+00:00",
+      "event_type": "queued",
+      "payload": {
+        "mode": "vina"
+      }
+    },
+    {
+      "id": 709,
+      "created_at": "2026-10-30T12:13:14.011143+00:00",
+      "event_type": "intent_classified",
+      "payload": {
+        "workflow": "vina_docking",
+        "confirmation_required": false
+      }
+    },
+    {
+      "id": 711,
+      "created_at": "2026-10-30T12:14:08.932525+00:00",
+      "event_type": "started",
+      "payload": {
+        "mode": "vina",
+        "engine": "AutoDock Vina"
+      }
+    },
+    {
+      "id": 712,
+      "created_at": "2026-10-30T12:14:08.936240+00:00",
+      "event_type": "stage",
+      "payload": {
+        "name": "PDBQT 输入检查完成",
+        "ligands": 2,
+        "box": {
+          "center": [
+            15.614,
+            53.38,
+            15.455
+          ],
+          "size": [
+            30.0,
+            30.0,
+            30.0
+          ]
+        }
+      }
+    },
+    {
+      "id": 713,
+      "created_at": "2026-10-30T12:14:08.943181+00:00",
+      "event_type": "stage",
+      "payload": {
+        "name": "提交本机 Vina Worker",
+        "worker_url": "http://100.64.0.22:8100"
+      }
+    },
+    {
+      "id": 714,
+      "created_at": "2026-10-30T12:14:09.272843+00:00",
+      "event_type": "stage",
+      "payload": {
+        "stage": "对接计算",
+        "name": "对接计算",
+        "ligand_id": "L001-primary-1",
+        "index": 1,
+        "total": 2
+      }
+    },
+    {
+      "id": 715,
+      "created_at": "2026-10-30T12:14:09.277121+00:00",
+      "event_type": "stage",
+      "payload": {
+        "stage": "对接计算",
+        "name": "对接计算",
+        "ligand_id": "intentional-invalid",
+        "index": 2,
+        "total": 2
+      }
+    },
+    {
+      "id": 716,
+      "created_at": "2026-10-30T12:14:10.822128+00:00",
+      "event_type": "completed",
+      "payload": {
+        "runtime_seconds": 1.886,
+        "status": "partial"
+      }
+    }
+  ],
+  "conversation": {
+    "conversation": {
+      "id": "05a33ed8-1ed9-4f70-929e-05f9b9023f03",
+      "title": "AutoDock Vina 标准对接工作区",
+      "created_at": "2026-10-30T12:13:14.003693+00:00",
+      "updated_at": "2026-10-30T12:13:14.003693+00:00"
+    },
+    "messages": [
+      {
+        "id": 167,
+        "role": "user",
+        "content": "AutoDock Vina 标准对接工作区",
+        "run_id": "c99e96e6-f930-4273-89c9-a0687e6ffa5e",
+        "created_at": "2026-10-30T12:13:14.003693+00:00"
+      },
+      {
+        "id": 168,
+        "role": "assistant",
+        "content": "## AutoDock Vina 对接完成\n\n- 引擎：AutoDock Vina\n- 任务耗时：1.445 秒\n- 成功配体：1 / 2\n\n| 配体 | Vina affinity (kcal/mol) |\n|---|---:|\n| `L001-primary-1.pdbqt` | -5.806 |\n\n> Vina 分数用于构象和候选排序，不等同于实验结合常数、酶活或细胞表型。",
+        "run_id": "c99e96e6-f930-4273-89c9-a0687e6ffa5e",
+        "created_at": "2026-10-30T12:13:14.003693+00:00"
+      }
+    ],
+    "runs": [
+      {
+        "id": "c99e96e6-f930-4273-89c9-a0687e6ffa5e",
+        "conversation_id": "05a33ed8-1ed9-4f70-929e-05f9b9023f03",
+        "prompt": "AutoDock Vina 标准对接工作区",
+        "mode": "vina",
+        "status": "partial",
+        "model": "MiniMax-M3.1-Flash-Preview",
+        "created_at": "2026-10-30T12:13:14.003693+00:00",
+        "started_at": "2026-10-30T12:14:08.925542+00:00",
+        "completed_at": "2026-10-30T12:14:10.812017+00:00",
+        "current_stage": "completed",
+        "error": null,
+        "runtime_seconds": 1.886
+      }
+    ]
+  },
+  "ligandStatuses": {
+    "L001-primary-1": "succeeded",
+    "intentional-invalid": "failed"
+  }
+}

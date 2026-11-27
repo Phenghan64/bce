@@ -1,0 +1,159 @@
+[
+  {
+    "id": 1806,
+    "event_type": "queued",
+    "created_at": "2026-11-17T08:42:46.670714+00:00",
+    "payload": {
+      "mode": "manual_openfold"
+    }
+  },
+  {
+    "id": 1807,
+    "event_type": "intent_classified",
+    "created_at": "2026-11-17T08:42:46.682234+00:00",
+    "payload": {
+      "status": "succeeded",
+      "primary_intent": "structure_prediction",
+      "candidate_intents": [
+        "structure_prediction",
+        "sequence_search"
+      ],
+      "confidence": "medium",
+      "requires_confirmation": true,
+      "accession": "P09543",
+      "recommended_tools": [
+        "resolve_uniprot_sequence",
+        "run_openfold_accession",
+        "search_uniprot"
+      ],
+      "safety_flags": [],
+      "reason": "Deterministic keyword hints are advisory; the model must inspect tool evidence and preserve scientific gates."
+    }
+  },
+  {
+    "id": 1808,
+    "event_type": "started",
+    "created_at": "2026-11-17T08:42:46.695030+00:00",
+    "payload": {
+      "mode": "manual_openfold",
+      "model": "MiniMax-M3.1-Flash-Preview"
+    }
+  },
+  {
+    "id": 1809,
+    "event_type": "stage",
+    "created_at": "2026-11-17T08:42:46.711548+00:00",
+    "payload": {
+      "name": "等待科研计算资源",
+      "status": "queued"
+    }
+  },
+  {
+    "id": 1810,
+    "event_type": "started",
+    "created_at": "2026-11-17T08:42:46.724626+00:00",
+    "payload": {
+      "mode": "manual_openfold",
+      "model": "MiniMax-M3.1-Flash-Preview"
+    }
+  },
+  {
+    "id": 1811,
+    "event_type": "stage",
+    "created_at": "2026-11-17T08:42:46.741089+00:00",
+    "payload": {
+      "name": "获取已确认序列",
+      "accession": "P09543"
+    }
+  },
+  {
+    "id": 1812,
+    "event_type": "stage",
+    "created_at": "2026-11-17T08:42:46.753066+00:00",
+    "payload": {
+      "name": "构建 MSA",
+      "source": "ColabFold public service"
+    }
+  },
+  {
+    "id": 1813,
+    "event_type": "stage",
+    "created_at": "2026-11-17T08:42:47.835094+00:00",
+    "payload": {
+      "name": "获取已确认序列",
+      "stage": "sequence",
+      "status": "running",
+      "source": "worker"
+    }
+  },
+  {
+    "id": 1814,
+    "event_type": "stage",
+    "created_at": "2026-11-17T08:42:49.989778+00:00",
+    "payload": {
+      "name": "构建 MSA",
+      "stage": "msa",
+      "status": "running",
+      "source": "worker"
+    }
+  },
+  {
+    "id": 1815,
+    "event_type": "stage",
+    "created_at": "2026-11-17T08:44:14.202893+00:00",
+    "payload": {
+      "name": "OpenFold3 结构预测",
+      "stage": "prediction",
+      "status": "running",
+      "source": "worker"
+    }
+  },
+  {
+    "id": 1816,
+    "event_type": "stage",
+    "created_at": "2026-11-17T08:48:25.846921+00:00",
+    "payload": {
+      "name": "导出结构与置信度",
+      "stage": "viewer_export",
+      "status": "running",
+      "source": "worker"
+    }
+  },
+  {
+    "id": 1817,
+    "event_type": "stage",
+    "created_at": "2026-11-17T08:48:26.729101+00:00",
+    "payload": {
+      "name": "MSA 完成",
+      "elapsed_seconds": 84.867,
+      "cache_hit": false
+    }
+  },
+  {
+    "id": 1818,
+    "event_type": "stage",
+    "created_at": "2026-11-17T08:48:26.736953+00:00",
+    "payload": {
+      "name": "OpenFold3 预测完成",
+      "elapsed_seconds": 250.979,
+      "cache_hit": null
+    }
+  },
+  {
+    "id": 1819,
+    "event_type": "stage",
+    "created_at": "2026-11-17T08:48:26.743391+00:00",
+    "payload": {
+      "name": "导出结构查看产物"
+    }
+  },
+  {
+    "id": 1820,
+    "event_type": "completed",
+    "created_at": "2026-11-17T08:48:26.762180+00:00",
+    "payload": {
+      "runtime_seconds": 340.031,
+      "has_final_text": true
+    }
+  }
+]

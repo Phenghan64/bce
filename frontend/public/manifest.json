@@ -1,0 +1,27 @@
+{
+  "name": "DOHO",
+  "short_name": "DOHO",
+  "description": "乐伴伴 - 战略诊断引擎",
+  "lang": "zh-CN",
+  "id": "/doho/",
+  "start_url": "/doho/",
+  "scope": "/doho/",
+  "display": "standalone",
+  "background_color": "#111214",
+  "theme_color": "#111214",
+  "icons": [
+    {
+      "src": "/doho/icon-192.png?v=20260811-1",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/doho/icon-512.png?v=20260811-1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "orientation": "portrait"
+}

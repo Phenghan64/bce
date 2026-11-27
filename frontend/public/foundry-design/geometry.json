@@ -1,0 +1,16 @@
+{
+  "file": "sample/input_macrocycle_10_0_model_0.cif.gz",
+  "chain": "A",
+  "residues": 10,
+  "end_C_N_A": 1.2957194912480094,
+  "adjacent_C_N_range_A": [
+    1.2836814246533284,
+    1.3389017887806407
+  ],
+  "angles_CA_C_N_and_C_N_CA_deg": [
+    115.70503656902962,
+    124.20637100927792
+  ],
+  "omega_deg": 177.96909484488498,
+  "endpoints_named_in_struct_conn": false
+}

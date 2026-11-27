@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>环肽设计 · Foundry</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:32px 22px;background:#101417;color:#e4ecec;font:16px/1.7 system-ui}a{color:#8ee0db}header,section{margin:24px 0}h1,h2{line-height:1.25}h2{font-size:20px}small{color:#a5bcbe}#view{height:360px;position:relative;background:#192329;border-radius:12px;overflow:hidden}li{margin:8px 0}code{letter-spacing:.1em}footer a{display:inline-block;margin:4px 16px 4px 0}</style>
+<a href="../#session/foundry-cyclic12">← 返回设计对话</a><header><small>Foundry / 环肽设计</small><h1>12 残基环肽 · 骨架与序列设计</h1><p>1 个骨架 · 4 条候选序列 · 1 个侧链填充模型</p></header>
+<label>查看结构 <select id="choice"><option value="candidate-01.sdf">候选 01 · 侧链填充后</option><option value="backbone.cif">RFD3 原始结构</option></select></label><div id="view"></div><small id="hint" role="status"></small>
+<section><h2>骨架生成</h2><p>RFD3 在本机 MPS 生成 12 残基单链，无靶标，种子 73。推理 16.00 秒。末端 C 与首端 N 距离 1.308 Å，ω 为 175.8°。</p></section>
+<section><h2>序列设计</h2><p>ProteinMPNN 在固定骨架上开放全部 12 个位置，温度 0.2，种子 101–104。按生成顺序列出，序号不代表质量排名。</p><ol><li><code>EVNEKGRVNEKG</code></li><li><code>EVDADGRINARG</code></li><li><code>VVDDDGNVNDEG</code></li><li><code>EVNEQGEVNEKG</code></li></ol></section>
+<section><h2>候选 01 的侧链填充</h2><p>按采样顺序选取第一条。用 RDKit 将残基模板对齐到骨架，显式建立首尾肽键，固定 48 个主链重原子，以 MMFF94 优化其余坐标。SDF 回读后，闭环键和 10 个手性中心通过检查。</p><p>该构象基于给定骨架。独立回折结果见下方。溶液稳定性及实验功能尚待验证。</p></section>
+<section><h2>OpenFold3 独立回折</h2><p>每条候选 3 个种子。选择序列查看预测结构、骨架偏差和闭环距离。</p><ul><li><a href="candidate01/">候选 01 · EVNEKGRVNEKG</a></li><li><a href="candidate02/">候选 02 · EVDADGRINARG</a></li><li><a href="candidate03/">候选 03 · VVDDDGNVNDEG</a></li><li><a href="candidate04/">候选 04 · EVNEQGEVNEKG</a></li></ul></section><footer><h2>运行文件</h2><a href="candidate-01.sdf" download>填充模型 SDF</a><a href="backbone.cif" download>原始结构 mmCIF</a><a href="candidates.fasta" download>候选 FASTA</a><a href="geometry.json">骨架几何</a><a href="timing.json">骨架运行计时</a></footer>
+<script src="../3Dmol-min.js"></script><script>
+const choice=document.getElementById('choice'),hint=document.getElementById('hint');
+let viewer;
+async function show(){const file=choice.value;hint.textContent='加载中…';try{viewer??=$3Dmol.createViewer('view',{backgroundColor:'#192329'});const response=await fetch(file);if(!response.ok)throw Error();const data=await response.text();if(choice.value!==file)return;viewer.removeAllModels();const model=viewer.addModel(data,file.split('.').pop());if(!model.selectedAtoms({}).length)throw Error();viewer.setStyle({},{stick:{radius:.16,colorscheme:'cyanCarbon'}});viewer.zoomTo();viewer.render();hint.textContent='拖动旋转 · 滚轮缩放'}catch{hint.textContent='预览加载失败，可下载结构文件。'}}
+choice.onchange=show;show();
+</script></html>

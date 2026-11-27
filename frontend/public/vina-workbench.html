@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AutoDock Vina 工作台</title>
+  <link rel="stylesheet" href="vina-workbench.css?v=20261031-scene" />
+</head>
+<body class="wizard">
+  <script>if (new URLSearchParams(location.search).get('embedded') === '1') document.body.classList.add('embedded');</script>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">V</span><div><strong>AutoDock Vina</strong></div></div>
+    <div class="top-actions"><a href="/marine-agent/">返回 Agent</a></div>
+  </header>
+  <div class="wizard-shell">
+    <nav id="steps" class="wizard-steps" aria-label="对接步骤">
+      <button type="button" class="step active" data-step="1" aria-current="step"><span>1</span><b>确认受体</b></button>
+      <button type="button" class="step" data-step="2" disabled><span>2</span><b>选择配体</b></button>
+      <button type="button" class="step" data-step="3" disabled><span>3</span><b>位点与参数</b></button>
+      <button type="button" class="step" data-step="4" disabled><span>4</span><b>运行与结果</b></button>
+    </nav>
+    <main class="main wizard-main" id="wizard-main">
+      <div class="wizard-heading"><span id="step-caption">1 / 4</span><button id="load-demo" class="remove" type="button">加载示例</button></div>
+      <section class="card panel" data-panel="1" aria-labelledby="title-receptor">
+        <div class="panel-title"><h1 id="title-receptor" tabindex="-1">确认受体</h1><span class="status-dot" id="receptor-status"></span></div>
+        <section id="openfold-source" class="source-panel hidden" aria-label="预测结构受体准备">
+          <h3 id="source-title">正在读取预测结构…</h3>
+          <details class="field-help"><summary>来源与准备说明</summary><p id="source-meta"></p><p id="source-extras"></p><p>保留所选链与原始重原子坐标，PDBFixer / OpenMM 按所选 pH 加氢，Meeko 生成刚性受体。不重建缺失环或自动确定生物组装及催化状态；多链结构需核对 PAE，依赖金属或辅因子的结构需专业准备。</p></details>
+          <fieldset id="prep-options" disabled>
+            <legend>准备方案</legend>
+            <div id="source-chains" class="chain-options"></div>
+            <div class="field-grid three"><label>名义 pH<input id="prep-ph" type="number" min="4" max="10" step="0.1" value="7.4" /></label><label>口袋边距（Å）<input id="prep-padding" type="number" min="2" max="15" step="0.5" value="5" /></label></div>
+            <label class="source-field">口袋残基<input id="prep-pocket" placeholder="例如 A:50,A:60-65" maxlength="4000" /></label>
+            <label class="source-field">位点依据<input id="prep-evidence" placeholder="共晶结构、文献或催化位点依据" maxlength="2000" /></label>
+            <details><summary>链与残基置信度</summary><div id="source-residues" class="residue-summary"></div></details>
+            <label class="source-confirm"><input id="prep-confirm" type="checkbox" /><span>已核对链、位点与排除组分，确认采用蛋白受体方案。</span></label>
+          </fieldset>
+          <button id="prepare-receptor" class="primary" type="button" disabled>准备受体</button>
+          <p id="prep-status" role="status" aria-live="polite"></p>
+          <div id="prep-downloads"></div>
+        </section>
+        <label class="file-drop"><input id="receptor-file" type="file" accept=".pdbqt,.txt" /><span class="upload-icon">↑</span><span><b>上传受体 PDBQT</b><small id="receptor-name">未选择文件</small></span></label>
+        <details class="field-help"><summary>ⓘ 受体要求</summary><p>可从 OpenFold3 结果带入并准备，或上传已完成化学准备的刚性受体 PDBQT。</p><p id="receptor-meta"></p></details>
+      </section>
+      <section class="card panel" data-panel="2" aria-labelledby="title-ligands" hidden>
+        <div class="panel-title"><h1 id="title-ligands" tabindex="-1">选择配体</h1><div class="ligand-actions"><button id="open-library" class="secondary compact" aria-expanded="false" aria-controls="library-picker">配体库</button><button id="add-ligand" class="secondary compact">上传配体</button></div></div>
+        <input id="ligand-file" type="file" accept=".pdbqt,.txt" multiple hidden />
+        <section id="library-picker" class="library-picker hidden" aria-label="选择配体">
+          <input id="library-search" type="search" placeholder="中文、英文或 PubChem CID" aria-label="搜索配体库" autocomplete="off" />
+          <div class="library-tools"><button id="library-select-all" class="remove">全选当前结果</button><button id="library-clear" class="remove">清空</button><span id="library-count" role="status"></span></div>
+          <div id="library-options" class="library-options"></div>
+          <details class="library-info"><summary>来源与状态</summary><p id="library-policy"></p><div id="library-source"></div></details>
+          <div class="library-footer"><span id="library-feedback" role="status"></span><button id="library-cancel" class="secondary compact">取消</button><button id="library-apply" class="primary">使用所选</button></div>
+        </section>
+        <div id="ligand-list" class="ligand-list"></div>
+        <details class="field-help"><summary>ⓘ 配体要求</summary><p>上传文件需为独立准备的 PDBQT。库内化学状态与来源可展开查看。</p></details>
+      </section>
+      <section class="card panel" data-panel="3" aria-labelledby="title-site" hidden>
+        <div class="panel-title"><h1 id="title-site" tabindex="-1">位点与参数</h1><span class="hint">Å</span></div>
+        <section id="site-view" class="pose-workbench site-view" aria-label="搜索盒三维预览">
+          <div class="pose-toolbar"><b>搜索盒预览</b><div class="pose-actions"><button id="site-whole" class="secondary compact" type="button">整体</button><button id="site-pocket" class="secondary compact" type="button">位点</button><button id="site-retry" class="secondary compact hidden" type="button">重试</button><button id="site-fullscreen" class="secondary compact" type="button">全屏</button></div></div>
+          <div class="pose-stage"><div id="site3d" role="img" aria-label="受体与搜索盒"></div><div id="site-loading" class="pose-loading">正在加载受体…</div></div>
+        </section>
+        <div class="field-grid three"><label>中心 X<input id="cx" type="number" step="0.001" /></label><label>中心 Y<input id="cy" type="number" step="0.001" /></label><label>中心 Z<input id="cz" type="number" step="0.001" /></label></div>
+        <div class="field-grid three"><label>尺寸 X<input id="sx" type="number" step="0.1" /></label><label>尺寸 Y<input id="sy" type="number" step="0.1" /></label><label>尺寸 Z<input id="sz" type="number" step="0.1" /></label></div>
+        <label class="site-confirm"><input id="site-confirm" type="checkbox" /><span>已确认搜索盒对应目标位点</span></label>
+        <details class="field-help"><summary>ⓘ 位点设置</summary><p>搜索盒需依据共晶配体、催化残基或已验证口袋设置，不会自动发现结合位点。更改受体后需重新确认。</p></details>
+        <label>评估档位<select id="evaluation-profile"><option value="quick">快速预览 · E8 · 单种子</option><option value="standard">标准评估 · E32 · 3 个种子</option><option value="custom">自定义参数</option></select></label>
+        <p id="profile-note" class="hint">快速预览用于功能检查；标准评估使用 E32 和 3 个独立种子，并分别保留结果。</p>
+        <details id="advanced-params" class="advanced-params"><summary>高级参数</summary>
+          <div class="field-grid five"><label>搜索强度<input id="exhaustiveness" aria-label="搜索强度 exhaustiveness" type="number" min="1" max="64" value="8" /></label><label>姿态数<input id="num_modes" aria-label="姿态数 num_modes" type="number" min="1" max="20" value="9" /></label><label>能量范围<input id="energy_range" aria-label="能量范围 energy_range" type="number" min="0" max="20" step="0.1" value="4" /></label><label>随机种子<input id="seed" aria-label="随机种子 seed" type="number" min="0" max="2147483647" value="20261028" /></label><label>CPU<input id="cpu" type="number" min="1" max="32" value="1" /></label></div>
+        </details>
+      </section>
+      <section class="card panel run-panel" data-panel="4" aria-labelledby="title-run" hidden>
+        <div class="panel-title"><h1 id="title-run" tabindex="-1">运行与结果</h1><span class="engine-label">AutoDock Vina</span></div>
+        <details id="run-summary-details" open><summary id="run-summary-toggle" hidden>任务与参数</summary><dl id="run-summary" class="run-summary"></dl></details>
+        <p id="run-status" role="status" aria-live="polite">确认后开始对接。</p>
+        <div id="progress" class="progress hidden"><div class="progress-bar"><i></i></div><p></p></div>
+        <h2 id="result-caption" class="result-caption hidden"></h2>
+        <section id="pose-workbench" class="pose-workbench hidden" aria-label="三维姿态查看器">
+          <div class="pose-toolbar">
+            <div><b>姿态查看</b><small id="pose-summary"></small></div>
+            <div class="pose-actions"><label>Mode<select id="pose-mode" aria-label="选择 docking mode"></select></label><button id="pose-reset" class="secondary compact" type="button">整体</button><button id="pose-pocket" class="secondary compact" type="button">口袋</button><button id="pose-retry" class="secondary compact hidden" type="button">重试</button><button id="pose-fullscreen" class="secondary compact" type="button">全屏</button></div>
+          </div>
+          <div class="pose-stage"><div id="viewer3d" role="img" aria-label="受体和配体三维结构"></div><div id="pose-loading" class="pose-loading">正在加载姿态…</div></div>
+          <details class="pose-note"><summary>ⓘ 查看说明</summary><p>受体为卡通，配体为球棍。拖动旋转、滚轮缩放。RMSD 相对首个对接姿态，不代表与实验结构的误差。</p></details>
+        </section>
+        <div id="result" class="result"></div>
+      </section>
+      <p id="step-error" class="step-error hidden" role="alert"></p>
+    </main>
+    <footer class="wizard-footer"><button id="wizard-prev" class="secondary" type="button" disabled>上一步</button><span id="footer-count">1 / 4</span><button id="wizard-next" class="primary" type="button">下一步</button><button id="run-vina" class="primary" type="button" hidden>开始对接</button></footer>
+  </div>
+  <script src="3Dmol-min.js?v=20261029-local"></script>
+  <script src="vina-flow.js?v=20261030-wizard"></script>
+  <script src="vina-scene.js?v=20261031-safari-canvas"></script>
+  <script src="vina-workbench.js?v=20261031-task-stop"></script>
+</body>
+</html>

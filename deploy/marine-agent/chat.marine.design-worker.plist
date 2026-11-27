@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>DESIGN_BIND</key>
+		<string>100.64.0.22</string>
+		<key>DESIGN_PORT</key>
+		<string>18169</string>
+		<key>DESIGN_PUBLIC_ORIGIN</key>
+		<string>https://bce.dohoo.chat</string>
+		<key>MARINE_AUTH_HOST</key>
+		<string>bce.dohoo.chat</string>
+		<key>MARINE_AUTH_URL</key>
+		<string>https://bce.dohoo.chat/marine-agent/auth-api/auth/me</string>
+		<key>PYTHONPATH</key>
+		<string>/Users/yili/Documents/ChatGPT/autodock</string>
+	</dict>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Label</key>
+	<string>chat.marine.design-worker</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/yili/Documents/ChatGPT/autodock/.env/bin/python</string>
+		<string>/Users/yili/Documents/ChatGPT/autodock/workflow/design/serve_local.py</string>
+		<string>/var/empty</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/yili/.marine-agent/design-worker.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/yili/.marine-agent/design-worker.log</string>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+</dict>
+</plist>

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "candidate04-42",
+  "title": "环肽候选 04 · 种子 42",
+  "structure": {
+    "url": "candidate04-42.cif",
+    "format": "mmcif",
+    "sha256": "378f3b1364b937225083afd6a6ca3c33c19a588c1d02e9d9ba7cbbc6e9749aa2"
+  },
+  "validation": {
+    "url": "validation.json"
+  },
+  "confidence": {
+    "url": "confidence.json",
+    "protein_residue_count": 12,
+    "token_count": 12
+  },
+  "metrics": {
+    "avg_plddt": 90.948265,
+    "ptm": 0.163582,
+    "iptm": 0.0
+  },
+  "provenance": {
+    "model": "OpenFold3",
+    "model_version": "0.5.0",
+    "seed": 42,
+    "templates": false,
+    "source": "candidate04_seed_42_sample_1_model.cif"
+  }
+}

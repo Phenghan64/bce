@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>环肽设计 · Foundry</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:32px 22px;background:#101417;color:#e4ecec;font:16px/1.7 system-ui}a{color:#8ee0db}header,section{margin:24px 0}h1,h2{line-height:1.25}h2{font-size:20px}small{color:#a5bcbe}#view{height:360px;position:relative;background:#192329;border-radius:12px;overflow:hidden}li{margin:8px 0}code{letter-spacing:.1em}footer a{display:inline-block;margin:4px 16px 4px 0}</style>
+<a href="../#session/foundry-cyclic10">← 返回设计对话</a><header><small>Foundry / 设计运行记录</small><h1>无靶蛋白环肽单体</h1><p>10 个残基 · 单链 A · 已完成 1 个样本</p></header>
+<div id="view" aria-label="环肽结构查看器"></div><small id="hint" role="status">加载结构中…</small>
+<section><h2>本次运行</h2><ol><li>输入链长 10，将 A 链设为 cyclic_chains。未指定序列或靶标。</li><li>本机 Apple MPS 运行 RFD3，随机种子 42，扩散 200 步，生成一个骨架。输出序列为 <code>IDGQIIGGQI</code>。</li><li>模型推理 19.87 秒，运行器计时 23.53 秒，进程峰值 RSS 2.43 GiB。计时不含权重下载和启动准备。</li></ol></section>
+<section><h2>首尾几何检查</h2><p>末端 C 与首端 N 相距 <strong>1.296 Å</strong>，链内相邻肽键为 1.284–1.339 Å。首尾两侧键角为 115.7° 和 124.2°，ω 二面角为 178.0°。</p><p>该样本的首尾几何符合反式肽键特征。原始 mmCIF 未显式记录首尾共价键。闭环成功率、实验稳定性与功能尚待验证。</p></section>
+<footer><h2>本次运行文件</h2><a href="structure.cif.gz" download>原始 mmCIF</a><a href="input.json">输入</a><a href="geometry.json">几何测量</a><a href="timing.json">运行计时</a></footer>
+<script src="../3Dmol-min.js"></script><script>
+(async()=>{const hint=document.getElementById('hint');try{const response=await fetch('structure.cif');if(!response.ok)throw Error();const v=$3Dmol.createViewer('view',{backgroundColor:'#192329'});const model=v.addModel(await response.text(),'cif');if(!model.selectedAtoms({}).length)throw Error();v.setStyle({},{stick:{radius:0.16,colorscheme:'cyanCarbon'}});v.zoomTo();v.render();hint.textContent='拖动旋转 · 滚轮缩放'}catch{hint.textContent='三维预览加载失败，可在下方下载原始结构。'}})()
+</script></html>

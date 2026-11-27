@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    
+    <!-- PWA metadata is filled by the Vite entry configuration. Keeping it
+         here as tokens prevents the /marine-agent/ app from inheriting the
+         legacy /doho/ install target when the frontend is rebuilt. -->
+    <link rel="manifest" href="__APP_BASE__manifest.json" />
+    <meta name="theme-color" content="__APP_THEME_COLOR__" />
+    <meta name="application-name" content="__APP_NAME__" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- iOS PWA Configuration -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="__APP_NAME__" />
+    <link rel="icon" type="image/png" sizes="192x192" href="__APP_BASE____APP_ICON_192__" />
+    <link rel="apple-touch-icon" sizes="180x180" href="__APP_BASE____APP_ICON_180__" />
+
+    <title>__APP_NAME__</title>
+  </head>
+  <body>
+    <!-- __MARINE_BOOT_SPLASH__ -->
+    <div id="root"></div>
+    <!-- __MARINE_BOOT_DISMISS__ -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

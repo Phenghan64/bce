@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "P00289-openfold",
+  "title": "Plastocyanin, chloroplastic",
+  "structure": {
+    "url": "P00289-openfold.cif",
+    "format": "mmcif",
+    "sha256": "fcaff8c913b38aa2fefd983af937aa09ece037191e236403439c5c23141adebc"
+  },
+  "validation": {
+    "url": "validation.json"
+  },
+  "confidence": {
+    "url": "confidence.json",
+    "protein_residue_count": 168,
+    "token_count": 168
+  },
+  "metrics": {
+    "avg_plddt": 72.419792,
+    "ptm": 0.604251,
+    "iptm": 0.0
+  },
+  "quality": {
+    "status": "blocked",
+    "structure_review_allowed": false,
+    "docking_structure_review_allowed": false,
+    "decision": "low_confidence_structure",
+    "metrics": {
+      "avg_plddt": 72.419792,
+      "ptm": 0.604251,
+      "iptm": 0.0,
+      "plddt_count": 1187,
+      "plddt_p10": 34.155,
+      "plddt_below_70_fraction": 0.3917,
+      "pae_count": 28224,
+      "pae_mean": 17.745,
+      "pae_p95": 31.585
+    },
+    "thresholds": {
+      "avg_plddt_min": 70,
+      "ptm_min": 0.5,
+      "plddt_p10_min": 50,
+      "iptm_min_for_ligand_review": 0.5
+    },
+    "reasons": [
+      "the lowest-confidence 10% of model atoms have pLDDT below 50"
+    ],
+    "scientific_limit": "This gate permits structural review only; it does not establish binding, affinity, catalytic activity, substrate specificity, or industrial performance."
+  },
+  "provenance": {
+    "model": "OpenFold3",
+    "model_version": "openbind-2025-06-30-174k",
+    "seed": 42,
+    "templates": false,
+    "source": "P00289_seed_42_sample_1_model.cif"
+  }
+}

@@ -1,0 +1,170 @@
+data_structure
+#
+loop_
+_chem_comp_bond.pdbx_ordinal 
+_chem_comp_bond.comp_id 
+_chem_comp_bond.atom_id_1 
+_chem_comp_bond.atom_id_2 
+_chem_comp_bond.value_order 
+_chem_comp_bond.pdbx_aromatic_flag 
+_chem_comp_bond.pdbx_stereo_config 
+1  VAL N  CA  SING N ?
+2  VAL CA C   SING N ?
+3  VAL CA CB  SING N ?
+4  VAL C  O   DOUB N ?
+5  VAL CB CG1 SING N ?
+6  VAL CB CG2 SING N ?
+7  ASP N  CA  SING N ?
+8  ASP CA C   SING N ?
+9  ASP CA CB  SING N ?
+10 ASP C  O   DOUB N ?
+11 ASP CB CG  SING N ?
+12 ASP CG OD1 DOUB N ?
+13 ASP CG OD2 SING N ?
+14 GLY N  CA  SING N ?
+15 GLY CA C   SING N ?
+16 GLY C  O   DOUB N ?
+17 ASN N  CA  SING N ?
+18 ASN CA C   SING N ?
+19 ASN CA CB  SING N ?
+20 ASN C  O   DOUB N ?
+21 ASN CB CG  SING N ?
+22 ASN CG OD1 DOUB N ?
+23 ASN CG ND2 SING N ?
+24 GLU N  CA  SING N ?
+25 GLU CA C   SING N ?
+26 GLU CA CB  SING N ?
+27 GLU C  O   DOUB N ?
+28 GLU CB CG  SING N ?
+29 GLU CG CD  SING N ?
+30 GLU CD OE1 DOUB N ?
+31 GLU CD OE2 SING N ?
+#
+loop_
+_atom_site.group_PDB 
+_atom_site.type_symbol 
+_atom_site.label_atom_id 
+_atom_site.label_alt_id 
+_atom_site.label_comp_id 
+_atom_site.label_asym_id 
+_atom_site.label_seq_id 
+_atom_site.pdbx_PDB_ins_code 
+_atom_site.auth_seq_id 
+_atom_site.auth_comp_id 
+_atom_site.auth_asym_id 
+_atom_site.auth_atom_id 
+_atom_site.B_iso_or_equiv 
+_atom_site.pdbx_formal_charge 
+_atom_site.label_entity_id 
+_atom_site.Cartn_x 
+_atom_site.Cartn_y 
+_atom_site.Cartn_z 
+_atom_site.pdbx_PDB_model_num 
+_atom_site.id 
+ATOM N N   . VAL A 1  . 1  VAL A N   96.34459  ? 1 -4.1281796   -0.16541472  -3.437145    1 1
+ATOM C CA  . VAL A 1  . 1  VAL A CA  95.98683  ? 1 -2.991474    -1.074447    -3.2596962   1 2
+ATOM C C   . VAL A 1  . 1  VAL A C   96.297775 ? 1 -2.7126148   -1.2318517   -1.7709252   1 3
+ATOM O O   . VAL A 1  . 1  VAL A O   95.33965  ? 1 -2.678739    -0.25106508  -1.0410329   1 4
+ATOM C CB  . VAL A 1  . 1  VAL A CB  94.90397  ? 1 -1.7442907   -0.5767108   -4.012131    1 5
+ATOM C CG1 . VAL A 1  . 1  VAL A CG1 89.588776 ? 1 -2.0442188   -0.39822295  -5.5007863   1 6
+ATOM C CG2 . VAL A 1  . 1  VAL A CG2 89.45105  ? 1 -0.56634146  -1.5402322   -3.8723536   1 7
+ATOM N N   . VAL A 2  . 2  VAL A N   96.529686 ? 1 -2.5230231   -2.4676995   -1.3276782   1 8
+ATOM C CA  . VAL A 2  . 2  VAL A CA  96.34033  ? 1 -2.1345198   -2.7696526   0.047203522  1 9
+ATOM C C   . VAL A 2  . 2  VAL A C   96.46142  ? 1 -0.61493313  -2.6813827   0.15537575   1 10
+ATOM O O   . VAL A 2  . 2  VAL A O   95.22322  ? 1 0.0924914    -3.3240283   -0.6205643   1 11
+ATOM C CB  . VAL A 2  . 2  VAL A CB  95.399216 ? 1 -2.6466181   -4.149477    0.4899362    1 12
+ATOM C CG1 . VAL A 2  . 2  VAL A CG1 89.686134 ? 1 -4.159578    -4.2708964   0.31207174   1 13
+ATOM C CG2 . VAL A 2  . 2  VAL A CG2 89.34644  ? 1 -2.3231578   -4.4215055   1.9559019    1 14
+ATOM N N   . ASP A 3  . 3  ASP A N   95.96542  ? 1 -0.11025973  -1.8780706   1.090795     1 15
+ATOM C CA  . ASP A 3  . 3  ASP A CA  95.32672  ? 1 1.311194     -1.7604613   1.3889085    1 16
+ATOM C C   . ASP A 3  . 3  ASP A C   95.311775 ? 1 1.7855464    -2.8917596   2.3267653    1 17
+ATOM O O   . ASP A 3  . 3  ASP A O   93.897285 ? 1 0.99966097   -3.7158406   2.8045008    1 18
+ATOM C CB  . ASP A 3  . 3  ASP A CB  94.41253  ? 1 1.6302788    -0.34988162  1.9134094    1 19
+ATOM C CG  . ASP A 3  . 3  ASP A CG  92.500694 ? 1 1.0764685    -0.021717949 3.2984195    1 20
+ATOM O OD1 . ASP A 3  . 3  ASP A OD1 84.39876  ? 1 0.7599335    -0.94453186  4.069415     1 21
+ATOM O OD2 . ASP A 3  . 3  ASP A OD2 87.42356  ? 1 0.9767694    1.1811446    3.620646     1 22
+ATOM N N   . ASP A 4  . 4  ASP A N   96.15213  ? 1 3.100819     -2.9236188   2.5971293    1 23
+ATOM C CA  . ASP A 4  . 4  ASP A CA  95.34639  ? 1 3.7232616    -3.9372578   3.4490829    1 24
+ATOM C C   . ASP A 4  . 4  ASP A C   95.6784   ? 1 3.2462962    -3.879247    4.9154487    1 25
+ATOM O O   . ASP A 4  . 4  ASP A O   94.228065 ? 1 3.3693087    -4.8672576   5.6434617    1 26
+ATOM C CB  . ASP A 4  . 4  ASP A CB  94.567764 ? 1 5.2512355    -3.7913463   3.3834171    1 27
+ATOM C CG  . ASP A 4  . 4  ASP A CG  92.13638  ? 1 5.87259      -4.165997    2.0362933    1 28
+ATOM O OD1 . ASP A 4  . 4  ASP A OD1 85.12552  ? 1 5.2904515    -4.9949975   1.3068668    1 29
+ATOM O OD2 . ASP A 4  . 4  ASP A OD2 86.71051  ? 1 6.981243     -3.6618507   1.7508354    1 30
+ATOM N N   . ASP A 5  . 5  ASP A N   96.066536 ? 1 2.6684792    -2.748004    5.346694     1 31
+ATOM C CA  . ASP A 5  . 5  ASP A CA  95.78681  ? 1 2.0899003    -2.5569832   6.676046     1 32
+ATOM C C   . ASP A 5  . 5  ASP A C   96.039215 ? 1 0.60302246   -2.9559965   6.7298474    1 33
+ATOM O O   . ASP A 5  . 5  ASP A O   95.12972  ? 1 -0.024387004 -2.92937     7.7906613    1 34
+ATOM C CB  . ASP A 5  . 5  ASP A CB  95.51472  ? 1 2.3054075    -1.1093419   7.1375413    1 35
+ATOM C CG  . ASP A 5  . 5  ASP A CG  93.77299  ? 1 3.7660468    -0.76724565  7.433871     1 36
+ATOM O OD1 . ASP A 5  . 5  ASP A OD1 88.36619  ? 1 4.4511943    -1.5965562   8.07112      1 37
+ATOM O OD2 . ASP A 5  . 5  ASP A OD2 89.61731  ? 1 4.1842246    0.3667658    7.116478     1 38
+ATOM N N   . GLY A 6  . 6  GLY A N   96.26172  ? 1 0.026689652  -3.3644314   5.603966     1 39
+ATOM C CA  . GLY A 6  . 6  GLY A CA  95.89364  ? 1 -1.3702224   -3.774657    5.4880915    1 40
+ATOM C C   . GLY A 6  . 6  GLY A C   96.67536  ? 1 -2.3494782   -2.6103044   5.343519     1 41
+ATOM O O   . GLY A 6  . 6  GLY A O   95.131454 ? 1 -3.560716    -2.823262    5.4619336    1 42
+ATOM N N   . ASN A 7  . 7  ASN A N   96.48332  ? 1 -1.847522    -1.3887953   5.089888     1 43
+ATOM C CA  . ASN A 7  . 7  ASN A CA  96.23773  ? 1 -2.6963365   -0.23986489  4.803559     1 44
+ATOM C C   . ASN A 7  . 7  ASN A C   96.371475 ? 1 -3.069847    -0.20928939  3.3220782    1 45
+ATOM O O   . ASN A 7  . 7  ASN A O   95.66713  ? 1 -2.2886114   -0.605114    2.460359     1 46
+ATOM C CB  . ASN A 7  . 7  ASN A CB  95.947495 ? 1 -2.0205445   1.0759941    5.2022133    1 47
+ATOM C CG  . ASN A 7  . 7  ASN A CG  94.562065 ? 1 -1.5159886   1.0630289    6.6202645    1 48
+ATOM O OD1 . ASN A 7  . 7  ASN A OD1 87.76669  ? 1 -2.2762768   0.9979825    7.5775604    1 49
+ATOM N ND2 . ASN A 7  . 7  ASN A ND2 89.00728  ? 1 -0.21151802  1.1251173    6.7797575    1 50
+ATOM N N   . VAL A 8  . 8  VAL A N   96.71887  ? 1 -4.2651753   0.30322334   3.024184     1 51
+ATOM C CA  . VAL A 8  . 8  VAL A CA  96.49502  ? 1 -4.715693    0.4959064    1.6486827    1 52
+ATOM C C   . VAL A 8  . 8  VAL A C   96.505165 ? 1 -4.5030217   1.9558455    1.2701539    1 53
+ATOM O O   . VAL A 8  . 8  VAL A O   94.975296 ? 1 -5.0253825   2.8486092    1.9342668    1 54
+ATOM C CB  . VAL A 8  . 8  VAL A CB  95.617355 ? 1 -6.1797333   0.06779105   1.4599413    1 55
+ATOM C CG1 . VAL A 8  . 8  VAL A CG1 89.833786 ? 1 -6.4066043   -1.3754349   1.9036741    1 56
+ATOM C CG2 . VAL A 8  . 8  VAL A CG2 88.98867  ? 1 -6.6032963   0.18279065   -0.003911437 1 57
+ATOM N N   . ASN A 9  . 9  ASN A N   94.981575 ? 1 -3.7491913   2.2144458    0.20406225   1 58
+ATOM C CA  . ASN A 9  . 9  ASN A CA  94.01934  ? 1 -3.5468554   3.5586367    -0.32090703  1 59
+ATOM C C   . ASN A 9  . 9  ASN A C   93.92936  ? 1 -4.7372017   4.0110593    -1.1957814   1 60
+ATOM O O   . ASN A 9  . 9  ASN A O   92.429504 ? 1 -5.660726    3.2436943    -1.4863989   1 61
+ATOM C CB  . ASN A 9  . 9  ASN A CB  93.32697  ? 1 -2.1851141   3.62729      -1.0271026   1 62
+ATOM C CG  . ASN A 9  . 9  ASN A CG  91.21466  ? 1 -2.1058266   2.9083319    -2.3602307   1 63
+ATOM O OD1 . ASN A 9  . 9  ASN A OD1 81.08585  ? 1 -3.0907173   2.5171273    -2.9649017   1 64
+ATOM N ND2 . ASN A 9  . 9  ASN A ND2 83.666824 ? 1 -0.9117251   2.7786582    -2.8878574   1 65
+ATOM N N   . ASP A 10 . 10 ASP A N   95.1604   ? 1 -4.693457    5.267366     -1.6759112   1 66
+ATOM C CA  . ASP A 10 . 10 ASP A CA  94.380714 ? 1 -5.7419624   5.8573174    -2.5135357   1 67
+ATOM C C   . ASP A 10 . 10 ASP A C   94.901146 ? 1 -5.9463406   5.128846     -3.8602607   1 68
+ATOM O O   . ASP A 10 . 10 ASP A O   93.34725  ? 1 -6.984955    5.2880406    -4.502873    1 69
+ATOM C CB  . ASP A 10 . 10 ASP A CB  93.57484  ? 1 -5.4166765   7.3347707    -2.7727957   1 70
+ATOM C CG  . ASP A 10 . 10 ASP A CG  90.39676  ? 1 -5.5083737   8.230901     -1.539576    1 71
+ATOM O OD1 . ASP A 10 . 10 ASP A OD1 83.34689  ? 1 -6.2774796   7.9032693    -0.61519617  1 72
+ATOM O OD2 . ASP A 10 . 10 ASP A OD2 84.795746 ? 1 -4.839557    9.287778     -1.5498254   1 73
+ATOM N N   . GLU A 11 . 11 GLU A N   95.83882  ? 1 -4.975931    4.328941     -4.2994285   1 74
+ATOM C CA  . GLU A 11 . 11 GLU A CA  95.3052   ? 1 -5.0498953   3.5080338    -5.5072536   1 75
+ATOM C C   . GLU A 11 . 11 GLU A C   95.63937  ? 1 -5.6200147   2.1033323    -5.234649    1 76
+ATOM O O   . GLU A 11 . 11 GLU A O   94.03102  ? 1 -5.7664714   1.2957975    -6.1513495   1 77
+ATOM C CB  . GLU A 11 . 11 GLU A CB  94.48204  ? 1 -3.6682067   3.4318812    -6.1707993   1 78
+ATOM C CG  . GLU A 11 . 11 GLU A CG  89.78971  ? 1 -3.132529    4.815218     -6.595447    1 79
+ATOM C CD  . GLU A 11 . 11 GLU A CD  86.73922  ? 1 -1.8250294   4.6872516    -7.385857    1 80
+ATOM O OE1 . GLU A 11 . 11 GLU A OE1 78.20692  ? 1 -1.909643    4.6860957    -8.61576     1 81
+ATOM O OE2 . GLU A 11 . 11 GLU A OE2 77.0306   ? 1 -0.75281274  4.5841856    -6.787295    1 82
+ATOM N N   . GLY A 12 . 12 GLY A N   95.904854 ? 1 -5.967973    1.8093162    -3.9987447   1 83
+ATOM C CA  . GLY A 12 . 12 GLY A CA  95.30506  ? 1 -6.476239    0.5025349    -3.5845158   1 84
+ATOM C C   . GLY A 12 . 12 GLY A C   96.05619  ? 1 -5.3954744   -0.57720244  -3.4845111   1 85
+ATOM O O   . GLY A 12 . 12 GLY A O   94.37032  ? 1 -5.716589    -1.7681233   -3.4620795   1 86
+#
+loop_
+_chem_comp.id 
+_chem_comp.type 
+_chem_comp.mon_nstd_flag 
+_chem_comp.name 
+ASN 'L-peptide linking' y ASN
+ASP 'L-peptide linking' y ASP
+GLU 'L-peptide linking' y GLU
+GLY 'L-peptide linking' y GLY
+VAL 'L-peptide linking' y VAL
+#
+_entity.id                 1
+_entity.type               polymer
+_entity.pdbx_description   ?
+_entity.details            ?
+#
+_struct_asym.id          A
+_struct_asym.entity_id   1
+_struct_asym.details     ?
+#
